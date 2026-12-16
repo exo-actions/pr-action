@@ -108,7 +108,7 @@ runs:
   steps:
     # Maximize Disk Space (Optional)
     - name: Maximize build space
-      uses: AdityaGarg8/remove-unwanted-software@v5
+      uses: AdityaGarg8/remove-unwanted-software@36765610732de8ee2e81a5c6c231506e2b5cabcf # v5.1
       if: inputs.maximize_build_space == 'true'
       with:
         remove-dotnet: 'true'
@@ -118,7 +118,7 @@ runs:
 
     # Checkout Repository
     - name: Checkout repository
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0
         token: ${{ inputs.GH_TOKEN || github.token }}
@@ -375,7 +375,7 @@ runs:
 
     # Setup JDK (with built-in Maven cache)
     - name: Set up JDK ${{ inputs.jdk_major_version }}
-      uses: actions/setup-java@v6
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         java-version: ${{ inputs.jdk_major_version }}
         distribution: ${{ inputs.jdk_distribution }}
@@ -383,7 +383,7 @@ runs:
 
     # Setup Maven
     - name: Set up Maven ${{ inputs.maven_version }}
-      uses: stCarolas/setup-maven@v5.1
+      uses: stCarolas/setup-maven@12eb41b233df95d49b0c11fc1b5bc8312e5d4ce0 # v5.1
       with:
         maven-version: ${{ inputs.maven_version }}
 
