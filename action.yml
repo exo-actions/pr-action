@@ -243,11 +243,11 @@ runs:
       if: github.event_name == 'pull_request'
       env:
         GH_TOKEN: ${{ inputs.GH_TOKEN || github.token }}
-        CLONE_URL: ${{ github.event.pull_request.head.repo.clone_url }}
+        REPO: ${{ github.repository }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
       run: |
-        LABELS=$(gh pr view ${PR_NUMBER} --json labels --repo ${CLONE_URL} 2>/dev/null | \
-          jq -r '.labels[].name // empty')
+        LABELS=$(gh pr view ${PR_NUMBER} --json labels --repo "${REPO}" 2>/dev/null | \
+          jq -r '.labels[].name // empty' || true)
         echo "labels<<EOF" >> $GITHUB_OUTPUT
         echo "${LABELS}" >> $GITHUB_OUTPUT
         echo "EOF" >> $GITHUB_OUTPUT
@@ -404,14 +404,14 @@ runs:
       if: github.event_name == 'pull_request'
       env:
         GH_TOKEN: ${{ inputs.GH_TOKEN || github.token }}
-        CLONE_URL: ${{ github.event.pull_request.head.repo.clone_url }}
+        REPO: ${{ github.repository }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
         BUILD_TYPE: ${{ steps.analyse-pr.outputs.build_type }}
       run: |
         if [ "${BUILD_TYPE}" = "partial" ]; then
-          gh pr edit ${PR_NUMBER} --add-label partialCIBuild --repo ${CLONE_URL} 2>/dev/null || true
+          gh pr edit ${PR_NUMBER} --add-label partialCIBuild --repo "${REPO}" 2>/dev/null || true
         else
-          gh pr edit ${PR_NUMBER} --remove-label partialCIBuild --repo ${CLONE_URL} 2>/dev/null || true
+          gh pr edit ${PR_NUMBER} --remove-label partialCIBuild --repo "${REPO}" 2>/dev/null || true
         fi
 
     # Resolve Build Options from PR Labels (from cached labels, no API call)
